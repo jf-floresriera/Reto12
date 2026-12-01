@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "307690094253",
+    "project_id": "agro-ia-2f170",
+    "storage_bucket": "agro-ia-2f170.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307690094253:android:1dfa2ffadf3f25e2aed024",
+        "android_client_info": {
+          "package_name": "com.jffloresriera.maizellm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-K-2P4lQiU5EmXIHihr_TLD9-8RS_oMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
