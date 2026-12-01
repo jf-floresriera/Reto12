@@ -9,7 +9,16 @@ No requieren tarjeta de crédito.
    (por ejemplo `agro-ia`). Google Analytics no hace falta; puedes desactivarlo.
 2. En la página del proyecto pulsa el ícono de **Android** para agregar una app.
 3. En **Nombre del paquete de Android** escribe exactamente: `com.jffloresriera.maizellm`
-4. El certificado SHA-1 no es necesario para GitHub; déjalo vacío.
+4. En **Certificado de firma de depuración SHA-1** pega esta huella (es obligatoria para el inicio de
+   sesión con GitHub):
+
+   ```
+   75:81:45:CB:6C:F0:65:C1:6B:1F:8F:63:C5:9B:2D:E3:19:92:C9:55
+   ```
+
+   Corresponde a la llave `app/agroia-debug.keystore` con la que se firma siempre el APK. Si la omitiste,
+   agrégala después en **Configuración del proyecto (engranaje) > General > Tus apps > Huellas digitales
+   del certificado SHA**.
 5. Descarga el archivo **`google-services.json`**. Lo usarás en el paso 5.
 
 ## 2. Activar el inicio de sesión con GitHub
@@ -53,7 +62,8 @@ Elige una de dos opciones:
 ## 6. Compilar y distribuir el APK
 
 1. En el repo: **Actions > Compilar APK > Run workflow**.
-2. En `modelo_url` pega la URL de descarga directa del `.gguf` (el mismo asset que usaste en el Reto 11).
+2. En `modelo_url` pega la URL del modelo publicada en el Reto 11:
+   `https://github.com/jf-floresriera/Reto11/releases/download/modelo-v1/maize_llama32_1b_Q4_K_M.gguf`
 3. Marca **Publicar el APK como Release** y escribe la versión (p. ej. `v0.2.0`).
 4. Al terminar, el APK queda en la sección **Releases** del repo para que la gente lo descargue e instale.
 

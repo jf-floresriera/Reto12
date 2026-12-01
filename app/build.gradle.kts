@@ -24,6 +24,19 @@ android {
         buildConfigField("String", "WHATSAPP_PAGOS", "\"$whatsapp\"")
     }
 
+    // Firma fija para el APK de depuración. Firebase Auth exige registrar la huella SHA-1
+    // de la firma, y sin esto GitHub Actions generaría una llave distinta en cada
+    // compilación (el inicio de sesión fallaría y el APK nuevo no se instalaría encima del anterior).
+    // Es una llave de depuración: no usarla para publicar en Play Store.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("agroia-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
