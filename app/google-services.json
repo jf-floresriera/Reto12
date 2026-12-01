@@ -12,7 +12,20 @@
           "package_name": "com.jffloresriera.maizellm"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "307690094253-a3lffjs0m2a1m89k7vk763c2r5batuk5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.jffloresriera.maizellm",
+            "certificate_hash": "758145cb6cf065c16b1f8f63c59b2de31992c955"
+          }
+        },
+        {
+          "client_id": "307690094253-a6ojigqik3kb84o9imp56c3nnas7g5lp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD-K-2P4lQiU5EmXIHihr_TLD9-8RS_oMo"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "307690094253-a6ojigqik3kb84o9imp56c3nnas7g5lp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
