@@ -4,6 +4,10 @@ name: Compilar APK
 # Los runners de GitHub ya traen el SDK de Android instalado, así que no hace
 # falta instalar nada extra, solo el JDK que pide Gradle.
 on:
+  # Al subir una etiqueta de versión (p. ej. v0.2.0) se compila con el modelo y se
+  # publica el Release automáticamente, sin tener que pulsar "Run workflow".
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       modelo_url:
@@ -24,6 +28,12 @@ on:
         required: false
         type: string
         default: "v0.2.0"
+
+env:
+  # En una ejecución por etiqueta no hay inputs: se usa el modelo publicado en el Reto 11.
+  MODELO_URL: ${{ github.event_name == 'push' && 'https://github.com/jf-floresriera/Reto11/releases/download/modelo-v1/maize_llama32_1b_Q4_K_M.gguf' || inputs.modelo_url }}
+  PUBLICAR: ${{ github.event_name == 'push' || inputs.publicar_release }}
+  VERSION: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
 
 permissions:
   contents: write # necesario solo para crear el Release
@@ -57,10 +67,10 @@ jobs:
           fi
 
       - name: Descargar el modelo cuantizado (si se dio una URL)
-        if: ${{ inputs.modelo_url != '' }}
+        if: ${{ env.MODELO_URL != '' }}
         run: |
           mkdir -p app/src/main/assets/models
-          curl -L --fail -o app/src/main/assets/models/maize_llama32_1b_Q4_K_M.gguf "${{ inputs.modelo_url }}"
+          curl -L --fail -o app/src/main/assets/models/maize_llama32_1b_Q4_K_M.gguf "$MODELO_URL"
           ls -lh app/src/main/assets/models/
 
       - name: Dar permiso de ejecución a gradlew
@@ -77,11 +87,12 @@ jobs:
           if-no-files-found: error
 
       - name: Publicar Release con el APK
-        if: ${{ inputs.publicar_release }}
+        if: ${{ env.PUBLICAR == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "agro-ia-${{ inputs.version }}.apk"
-          gh release create "${{ inputs.version }}" "agro-ia-${{ inputs.version }}.apk" \
-            --title "Agro IA ${{ inputs.version }}" \
-            --notes "APK de Agro IA con inicio de sesión con GitHub. Instalar en Android 7.0 o superior (6 GB de RAM recomendados)."
+          cp app/build/outputs/apk/debug/app-debug.apk "agro-ia-$VERSION.apk"
+          gh release create "$VERSION" "agro-ia-$VERSION.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Agro IA $VERSION" \
+            --notes "APK de Agro IA con inicio de sesión con GitHub y Google. Instalar en Android 7.0 o superior (6 GB de RAM recomendados)."
