@@ -37,8 +37,12 @@ class MainActivity : ComponentActivity() {
                             ChatScreen(usuario = sesion.usuario, cuentaViewModel = cuentaViewModel, viewModel = viewModel)
                         else ->
                             PantallaInicioSesion(
-                                autenticando = sesion == EstadoSesion.Autenticando,
-                                onIniciarSesion = cuentaViewModel::iniciarSesionConGitHub,
+                                proveedorEnCurso = if (sesion == EstadoSesion.Autenticando) {
+                                    estadoCuenta.proveedorEnCurso
+                                } else {
+                                    null
+                                },
+                                onIniciarSesion = cuentaViewModel::iniciarSesion,
                             )
                     }
                     estadoCuenta.aviso?.let { aviso ->

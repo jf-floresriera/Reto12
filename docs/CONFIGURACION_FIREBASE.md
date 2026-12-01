@@ -36,6 +36,17 @@ No requieren tarjeta de crédito.
 
 El *client secret* queda guardado en Firebase. No va dentro del APK ni en el repositorio.
 
+## 2b. Activar el inicio de sesión con Google
+
+1. En Firebase: **Authentication > Método de acceso > Agregar proveedor nuevo > Google**.
+2. Activa **Habilitar**, elige tu correo como **correo de asistencia** y pulsa **Guardar**.
+3. Vuelve a descargar `google-services.json` (**Configuración del proyecto > Tus apps**) y reemplaza el
+   anterior. El archivo nuevo incluye el "cliente web" de Google; sin él, el botón de Google muestra
+   "todavía no está activado". La huella SHA-1 del paso 1 también es obligatoria para Google.
+
+Si una persona entra con Google y con GitHub usando el mismo correo, Firebase mantiene una sola cuenta
+(el mismo uid y el mismo plan); después tendrá que entrar con Google.
+
 ## 3. Crear la base de datos Firestore
 
 1. En Firebase: **Firestore Database > Crear base de datos**.
@@ -66,6 +77,17 @@ Elige una de dos opciones:
    `https://github.com/jf-floresriera/Reto11/releases/download/modelo-v1/maize_llama32_1b_Q4_K_M.gguf`
 3. Marca **Publicar el APK como Release** y escribe la versión (p. ej. `v0.2.0`).
 4. Al terminar, el APK queda en la sección **Releases** del repo para que la gente lo descargue e instale.
+
+## Alerta de GitHub "Possible valid secrets detected"
+
+GitHub marca la clave `current_key` de `google-services.json` como secreto. Según la
+[documentación de Firebase](https://firebase.google.com/docs/projects/api-keys), las claves de API de
+Firebase identifican el proyecto y pueden ir en el código; la protección real son las reglas de seguridad.
+No hace falta rotarla. En GitHub (**Security > Secret scanning**), abre la alerta y ciérrala con
+**Close as > False positive**.
+
+No restrinjas la clave a "Apps para Android" en Google Cloud: el inicio de sesión con GitHub pasa por una
+página web de Firebase que usa esa misma clave desde el navegador, y con esa restricción dejaría de funcionar.
 
 ## Administración de usuarios
 

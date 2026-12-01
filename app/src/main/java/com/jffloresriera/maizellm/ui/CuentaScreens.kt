@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.jffloresriera.maizellm.R
+import com.jffloresriera.maizellm.data.Proveedor
 import com.jffloresriera.maizellm.domain.ContactoPagos
 import com.jffloresriera.maizellm.domain.Cuenta
 import com.jffloresriera.maizellm.domain.Cuotas
@@ -62,9 +64,12 @@ private fun Context.buscarActivity(): Activity? = when (this) {
 
 private fun formatear(n: Long): String = NumberFormat.getIntegerInstance(Locale("es", "CO")).format(n)
 
-/** Pantalla de inicio: la app no pide ni guarda contraseñas, solo redirige a GitHub. */
+/**
+ * Pantalla de inicio: la app no pide ni guarda contraseñas. Cada botón redirige al
+ * proveedor (GitHub o Google), que es quien pide las credenciales.
+ */
 @Composable
-fun PantallaInicioSesion(autenticando: Boolean, onIniciarSesion: (Activity) -> Unit) {
+fun PantallaInicioSesion(proveedorEnCurso: Proveedor?, onIniciarSesion: (Activity, Proveedor) -> Unit) {
     val contexto = LocalContext.current
     Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -80,22 +85,24 @@ fun PantallaInicioSesion(autenticando: Boolean, onIniciarSesion: (Activity) -> U
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            Button(
-                onClick = { contexto.buscarActivity()?.let(onIniciarSesion) },
-                enabled = !autenticando,
-                modifier = Modifier.padding(top = 32.dp).fillMaxWidth().height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF24292F), contentColor = Color.White),
-            ) {
-                if (autenticando) {
-                    CircularProgressIndicator(modifier = Modifier.size(22.dp), color = Color.White, strokeWidth = 2.dp)
-                    Text("Esperando a GitHub…", modifier = Modifier.padding(start = 12.dp))
-                } else {
-                    Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
-                    Text("Iniciar sesión con GitHub", modifier = Modifier.padding(start = 12.dp))
-                }
-            }
+            BotonProveedor(
+                proveedor = Proveedor.GITHUB,
+                proveedorEnCurso = proveedorEnCurso,
+                fondo = Color(0xFF24292F),
+                texto = Color.White,
+                modifier = Modifier.padding(top = 32.dp),
+                onClick = { contexto.buscarActivity()?.let { onIniciarSesion(it, Proveedor.GITHUB) } },
+            )
+            BotonProveedor(
+                proveedor = Proveedor.GOOGLE,
+                proveedorEnCurso = proveedorEnCurso,
+                fondo = Color.White,
+                texto = Color(0xFF1F1F1F),
+                modifier = Modifier.padding(top = 12.dp),
+                onClick = { contexto.buscarActivity()?.let { onIniciarSesion(it, Proveedor.GOOGLE) } },
+            )
             Text(
-                "Se abrirá la página de GitHub para que ingreses tus credenciales. " +
+                "GitHub o Google te pedirán tus credenciales en su propia ventana. " +
                     "Agro IA no ve ni guarda tu contraseña. Solo necesitas Internet para este paso; " +
                     "después el chat funciona sin conexión.",
                 style = MaterialTheme.typography.bodySmall,
@@ -108,6 +115,32 @@ fun PantallaInicioSesion(autenticando: Boolean, onIniciarSesion: (Activity) -> U
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(top = 8.dp),
             )
+        }
+    }
+}
+
+@Composable
+private fun BotonProveedor(
+    proveedor: Proveedor,
+    proveedorEnCurso: Proveedor?,
+    fondo: Color,
+    texto: Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        enabled = proveedorEnCurso == null,
+        modifier = modifier.fillMaxWidth().height(52.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = fondo, contentColor = texto),
+        border = if (fondo == Color.White) BorderStroke(1.dp, Color(0xFF747775)) else null,
+    ) {
+        if (proveedorEnCurso == proveedor) {
+            CircularProgressIndicator(modifier = Modifier.size(22.dp), color = texto, strokeWidth = 2.dp)
+            Text("Esperando a ${proveedor.nombre}…", modifier = Modifier.padding(start = 12.dp))
+        } else {
+            Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
+            Text("Iniciar sesión con ${proveedor.nombre}", modifier = Modifier.padding(start = 12.dp))
         }
     }
 }

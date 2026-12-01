@@ -97,6 +97,10 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    // Inicio de sesión con Google: Credential Manager de Android + Google ID token.
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.0")
     // .await() sobre las Task de Firebase dentro de corrutinas.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
 

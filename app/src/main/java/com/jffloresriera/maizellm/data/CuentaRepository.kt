@@ -41,11 +41,11 @@ class CuentaRepository(private val db: FirebaseFirestore = FirebaseFirestore.get
     private fun documento(uid: String) = db.collection(COLECCION).document(uid)
 
     /**
-     * Se llama justo después de autenticarse con GitHub (con Internet). Crea el registro
+     * Se llama justo después de autenticarse con GitHub o Google (con Internet). Crea el registro
      * con el plan gratis si es la primera vez; si ya existía, solo actualiza el perfil y
      * la fecha del último acceso, sin tocar el plan ni el consumo.
      */
-    suspend fun registrarOActualizar(perfil: PerfilGitHub) {
+    suspend fun registrarOActualizar(perfil: PerfilUsuario) {
         val doc = documento(perfil.uid)
         val existente = doc.get(Source.SERVER).await()
         val datosPerfil = buildMap<String, Any?> {
@@ -54,7 +54,7 @@ class CuentaRepository(private val db: FirebaseFirestore = FirebaseFirestore.get
             put("nombre", perfil.nombre)
             put("email", perfil.email)
             put("fotoUrl", perfil.fotoUrl)
-            put("proveedor", "github.com")
+            put("proveedor", perfil.proveedor.id)
             put("ultimoAcceso", FieldValue.serverTimestamp())
         }
         if (existente.exists()) {

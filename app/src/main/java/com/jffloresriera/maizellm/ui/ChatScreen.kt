@@ -118,7 +118,7 @@ fun ChatScreen(
         AlertDialog(
             onDismissRequest = { dialogoCerrarSesionAbierto = false },
             title = { Text("Cerrar sesión") },
-            text = { Text("Para volver a entrar necesitarás Internet para iniciar sesión con GitHub.") },
+            text = { Text("Para volver a entrar necesitarás Internet para iniciar sesión con GitHub o Google.") },
             confirmButton = {
                 TextButton(onClick = {
                     dialogoCerrarSesionAbierto = false
